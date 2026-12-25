@@ -68,7 +68,7 @@ Create **two Vercel projects** connected to the same Git repository:
 
 ### Project 1 — Public Storefront
 - **Root Directory:** `./` (leave empty / default)
-- **Connect Upstash Redis (free tier)** via **Vercel Storage → Marketplace → Upstash Redis** on this project — Vercel automatically adds `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Our factory in `src/lib/repositories/index.ts` automatically switches to `UpstashRedisStoreRepository` (auto-seeding from `content/*.json` on first load) and falls back to local JSON files on your computer!
+- **Connect or reuse Upstash Redis (free tier):** Either connect your existing `petal-catalog` (or a new Upstash database) via **Vercel Storage → Connect Project**, **or** copy `KV_REST_API_URL` & `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN`) into this project's Environment Variables. Every key is namespaced with `UPSTASH_KEY_PREFIX` (default: `mithai:*`), so multiple stores share one free database with zero key collisions! Our factory in `src/lib/repositories/index.ts` auto-seeds from `content/*.json` on first load and falls back to local JSON files on your computer.
 - **Environment Variables:**
   - `ADMIN_API_SECRET` — generate a long random secret (must match Project 2)
   - `CUSTOMER_SESSION_SECRET` — long random string

@@ -23,13 +23,23 @@ let cachedCheckout: CheckoutAdapter | null = null;
 
 /**
  * Dependency factory for storage.
- * Automatically uses Upstash Redis on Vercel whenever `UPSTASH_REDIS_REST_URL`
- * and `UPSTASH_REDIS_REST_TOKEN` are set, and falls back to `content/*.json` locally.
+ * Automatically uses Upstash Redis on Vercel whenever either
+ * `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` OR
+ * `KV_REST_API_URL` + `KV_REST_API_TOKEN` (injected by Vercel Upstash integration)
+ * are set, and falls back to `content/*.json` locally.
  */
 export function getStoreRepository(): StoreRepository {
   if (!cachedRepo) {
-    const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
-    const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+    const redisUrl = (
+      process.env.UPSTASH_REDIS_REST_URL ||
+      process.env.KV_REST_API_URL ||
+      ""
+    ).trim();
+    const redisToken = (
+      process.env.UPSTASH_REDIS_REST_TOKEN ||
+      process.env.KV_REST_API_TOKEN ||
+      ""
+    ).trim();
     const adapter = process.env.STORAGE_ADAPTER?.toLowerCase();
 
     if ((adapter === "upstash" || !adapter || adapter === "json") && redisUrl && redisToken) {

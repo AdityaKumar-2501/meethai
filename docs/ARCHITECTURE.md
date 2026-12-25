@@ -419,9 +419,9 @@ Zero component or routing code needs to change.
 |---|---|
 | `ADMIN_API_SECRET` | Long random secret shared **only** with `admin-app` |
 | `CUSTOMER_SESSION_SECRET` | Long random string (`>= 32 chars`) for customer cookies |
-| `UPSTASH_REDIS_REST_URL` | Auto-added by Vercel Storage → Upstash Redis (enables persistent live edits!) |
-| `UPSTASH_REDIS_REST_TOKEN` | Auto-added by Vercel Storage → Upstash Redis |
-| `UPSTASH_KEY_PREFIX` | Optional namespace prefix (default: `mithai`) |
+| `KV_REST_API_URL` / `UPSTASH_REDIS_REST_URL` | Auto-added by Vercel Storage → Upstash Redis (both naming conventions supported) |
+| `KV_REST_API_TOKEN` / `UPSTASH_REDIS_REST_TOKEN` | Auto-added by Vercel Storage → Upstash Redis (both naming conventions supported) |
+| `UPSTASH_KEY_PREFIX` | Optional namespace prefix (default: `mithai` — lets multiple stores safely share one free Upstash Redis database without key collisions) |
 | `STORAGE_ADAPTER` | `json` (auto-upgrades to `UpstashRedisStoreRepository` when Redis env vars exist) |
 | `CHECKOUT_ADAPTER` | `demo` (default); future `razorpay` / `stripe` |
 | `FORCE_SECURE_COOKIES` | `true` in production HTTPS (auto-detected behind `x-forwarded-proto: https`) |
@@ -478,7 +478,8 @@ Default local credentials:
 
 Keep `docs/ARCHITECTURE.md`, `docs/diagrams/*.svg`, and `README.md` updated alongside every structural, API, visual, or font change.
 
-- **2026-12-26:** Added zero-dependency `UpstashRedisStoreRepository` (`src/lib/repositories/upstash-store.ts`) that auto-seeds from `content/*.json` and auto-activates when `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` are set on Vercel, plus serverless image upload data-URL fallback and `data:image/` allowance in `safeImageSrc`.
+- **2026-12-26:** Extended `src/lib/repositories/index.ts` to auto-detect both `KV_REST_API_URL` / `KV_REST_API_TOKEN` (Vercel's Upstash integration defaults) and `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`.
+- **2026-12-26:** Added zero-dependency `UpstashRedisStoreRepository` (`src/lib/repositories/upstash-store.ts`) that auto-seeds from `content/*.json` and auto-activates when Upstash Redis env vars are set on Vercel, plus serverless image upload data-URL fallback and `data:image/` allowance in `safeImageSrc`.
 - **2026-12-26:** Replaced `Playfair Display` with the playful Indian D2C font hierarchy (**Titan One** / **Chicle** / **Fredoka** / **Plus Jakarta Sans**) across both the main storefront and `admin-app/`, and updated `content/theme.json`.
 - **2026-12-26:** Replaced all Mermaid code blocks with 5 standalone brand-matched SVG diagrams in `docs/diagrams/` for native Markdown Preview rendering.
 - **2026-12-26:** Split the monorepo into two standalone Vercel-ready Next.js 15 apps (`./` storefront + `admin-app/` private Admin Studio communicating via `/api/proxy/[...path]` → `/api/internal/admin/*` with `x-admin-secret`).
