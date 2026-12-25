@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#572538"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a5360"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="450" rx="20" fill="#fff8ee"/>
+  <rect x="12" y="12" width="1096" height="426" rx="16" fill="none" stroke="#ead9c8" stroke-width="1.5"/>
+
+  <text x="44" y="48" font-size="11" font-weight="700" letter-spacing="2" fill="#a66224">FLOW 4.2 · CUSTOMER AUTHENTICATION SEQUENCE</text>
+  <text x="44" y="76" font-size="23" font-weight="800" fill="#572538">Signup, Login &amp; Salted Scrypt + HMAC Cookie Flow</text>
+
+  <!-- Lifelines headers -->
+  <g font-size="12.5" font-weight="700" fill="#572538" text-anchor="middle">
+    <rect x="64" y="102" width="160" height="40" rx="10" fill="#f1d2d4" stroke="#572538" stroke-opacity="0.25"/>
+    <text x="144" y="127">AuthCardClient</text>
+
+    <rect x="304" y="102" width="180" height="40" rx="10" fill="#d8e6c8" stroke="#572538" stroke-opacity="0.25"/>
+    <text x="394" y="127">/api/auth/login|signup</text>
+
+    <rect x="564" y="102" width="170" height="40" rx="10" fill="#f8e6a8" stroke="#572538" stroke-opacity="0.25"/>
+    <text x="649" y="127">customer-auth.ts</text>
+
+    <rect x="814" y="102" width="230" height="40" rx="10" fill="#572538"/>
+    <text x="929" y="127" fill="#fff8ee">JsonStoreRepository (users.json)</text>
+  </g>
+
+  <!-- Vertical lifelines -->
+  <g stroke="#d8c0aa" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="144" y1="142" x2="144" y2="412"/>
+    <line x1="394" y1="142" x2="394" y2="412"/>
+    <line x1="649" y1="142" x2="649" y2="412"/>
+    <line x1="929" y1="142" x2="929" y2="412"/>
+  </g>
+
+  <!-- Step 1 -->
+  <line x1="144" y1="176" x2="388" y2="176" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="166" y="156" width="206" height="17" rx="4" fill="#fff8ee"/>
+  <text x="170" y="169" font-size="11" font-weight="600" fill="#572538">1. POST credentials + safe ?next=</text>
+
+  <!-- Step 2 -->
+  <line x1="394" y1="214" x2="923" y2="214" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="430" y="194" width="280" height="17" rx="4" fill="#fff8ee"/>
+  <text x="436" y="207" font-size="11" font-weight="600" fill="#572538">2. Zod validate → findUserByEmail(email)</text>
+
+  <!-- Branch note -->
+  <rect x="330" y="232" width="664" height="58" rx="10" fill="#fff3e2" stroke="#ead9c8"/>
+  <text x="348" y="253" font-size="11.5" font-weight="700" fill="#572538">Signup:</text>
+  <text x="404" y="253" font-size="11.5" fill="#7a5360">Duplicate email → 409 · Else hashPassword (16B salt + scryptSync 64B) → createUser() atomically</text>
+  <text x="348" y="275" font-size="11.5" font-weight="700" fill="#572538">Login:</text>
+  <text x="404" y="275" font-size="11.5" fill="#7a5360">verifyPassword (timingSafeEqual) · Invalid credentials → 401 "Incorrect email or password."</text>
+
+  <!-- Step 3 -->
+  <line x1="394" y1="318" x2="643" y2="318" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="414" y="298" width="212" height="17" rx="4" fill="#fff8ee"/>
+  <text x="420" y="311" font-size="11" font-weight="600" fill="#572538">3. Sign HMAC-SHA256 token (7d)</text>
+
+  <!-- Step 4 return -->
+  <line x1="394" y1="358" x2="150" y2="358" stroke="#7a5360" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <rect x="160" y="337" width="224" height="17" rx="4" fill="#fff8ee"/>
+  <text x="164" y="350" font-size="10.8" font-weight="600" fill="#572538">4. Set-Cookie HttpOnly + PublicUser</text>
+
+  <!-- Step 5 client update -->
+  <rect x="52" y="374" width="224" height="36" rx="8" fill="#572538"/>
+  <text x="164" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8e6a8">5. setUser() → redirect(safeNext)</text>
+</svg>

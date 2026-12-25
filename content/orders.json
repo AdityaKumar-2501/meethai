@@ -1,0 +1,154 @@
+[
+  {
+    "id": "ORD-1005",
+    "createdAt": "2026-12-25T20:50:58.638Z",
+    "status": "confirmed",
+    "userId": "usr-751f9644-ec92-4f4b-a043-944e1a885cea",
+    "userEmail": "a@a.com",
+    "customer": {
+      "name": "zxc",
+      "phone": "123123123",
+      "address": "24 Rose Lane, Bandra West",
+      "city": "Mumbai, Maharashtra",
+      "pincode": "400050"
+    },
+    "paymentMethod": "upi",
+    "paymentDetail": "aditi@upi",
+    "items": [
+      {
+        "productId": "prod-kaju-katli",
+        "name": "Kaju Katli",
+        "variantLabel": "1 kg",
+        "unitPrice": 1299,
+        "quantity": 1,
+        "image": "/images/kaju-katli.jpg"
+      }
+    ],
+    "subtotal": 1299,
+    "deliveryFee": 0,
+    "discount": 0,
+    "total": 1299
+  },
+  {
+    "id": "ORD-1004",
+    "createdAt": "2026-12-25T20:32:52.919Z",
+    "status": "confirmed",
+    "userId": "usr-751f9644-ec92-4f4b-a043-944e1a885cea",
+    "userEmail": "a@a.com",
+    "customer": {
+      "name": "zxc",
+      "phone": "123123123",
+      "address": "24 Rose Lane, Bandra West",
+      "city": "Mumbai, Maharashtra",
+      "pincode": "400050"
+    },
+    "paymentMethod": "upi",
+    "paymentDetail": "name@upi",
+    "items": [
+      {
+        "productId": "prod-motichoor-ladoo",
+        "name": "Motichoor Ladoo",
+        "variantLabel": "250 g",
+        "unitPrice": 279,
+        "quantity": 1,
+        "image": "/images/motichoor-ladoo.jpg"
+      }
+    ],
+    "subtotal": 279,
+    "deliveryFee": 49,
+    "discount": 0,
+    "total": 328
+  },
+  {
+    "id": "ORD-1003",
+    "createdAt": "2026-12-25T20:21:57.050Z",
+    "status": "confirmed",
+    "customer": {
+      "name": "Aditi Shah",
+      "phone": "+91 90000 00000",
+      "address": "24 Rose Lane, Bandra West",
+      "city": "Mumbai, Maharashtra",
+      "pincode": "400050"
+    },
+    "paymentMethod": "upi",
+    "paymentDetail": "aditi@upi",
+    "items": [
+      {
+        "productId": "prod-kaju-katli",
+        "name": "Kaju Katli",
+        "variantLabel": "250 g",
+        "unitPrice": 349,
+        "quantity": 1,
+        "image": "/images/kaju-katli.jpg"
+      }
+    ],
+    "subtotal": 349,
+    "deliveryFee": 49,
+    "discount": 0,
+    "total": 398
+  },
+  {
+    "id": "ORD-1002",
+    "createdAt": "2026-12-25T15:45:00.000Z",
+    "status": "confirmed",
+    "customer": {
+      "name": "Rohan Sharma",
+      "phone": "+91 97650 88210",
+      "address": "22 Koregaon Park Lane 6",
+      "city": "Pune, Maharashtra",
+      "pincode": "411001"
+    },
+    "paymentMethod": "cod",
+    "items": [
+      {
+        "productId": "prod-kaju-katli",
+        "name": "Kaju Katli",
+        "variantLabel": "250 g",
+        "unitPrice": 349,
+        "quantity": 2,
+        "image": "/images/kaju-katli.jpg"
+      },
+      {
+        "productId": "prod-bikaneri-bhujia",
+        "name": "Bikaneri Bhujia",
+        "variantLabel": "200 g",
+        "unitPrice": 169,
+        "quantity": 1,
+        "image": "/images/bikaneri-bhujia.jpg"
+      }
+    ],
+    "subtotal": 867,
+    "deliveryFee": 0,
+    "discount": 0,
+    "total": 867
+  },
+  {
+    "id": "ORD-1001",
+    "createdAt": "2026-12-24T10:30:00.000Z",
+    "status": "delivered",
+    "customer": {
+      "name": "Ananya Mehta",
+      "phone": "+91 98201 44521",
+      "address": "14 Pali Hill, Bandra West",
+      "city": "Mumbai, Maharashtra",
+      "pincode": "400050"
+    },
+    "paymentMethod": "upi",
+    "paymentDetail": "ananya@okhdfcbank",
+    "items": [
+      {
+        "productId": "prod-the-joy-box",
+        "name": "The Joy Box",
+        "variantLabel": "Classic (500 g)",
+        "unitPrice": 899,
+        "quantity": 1,
+        "image": "/images/joy-box.jpg"
+      }
+    ],
+    "subtotal": 899,
+    "deliveryFee": 0,
+    "discount": 50,
+    "couponCode": "SWEET50",
+    "total": 849
+  }
+]

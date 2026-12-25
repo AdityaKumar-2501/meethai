@@ -1,0 +1,18 @@
+[
+  {
+    "id": "usr-aditi-demo",
+    "name": "Aditi Shah",
+    "email": "aditi@mithai.demo",
+    "phone": "+91 98200 12345",
+    "passwordHash": "2526cbd09d98a9f3a32e7b4ebbfffca9:8edcd57eaa272ca83512a5bfbcd16dc84d365b419ed98295b3549feee3be1df78cd35030d99ed5d3ce605f5a2d363b89c5c8bb5287caaadc530be717c550017b",
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "usr-751f9644-ec92-4f4b-a043-944e1a885cea",
+    "name": "zxc",
+    "email": "a@a.com",
+    "phone": "123123123",
+    "passwordHash": "b5be5ed3622b1ee9efbf18c0854f0136:8d726cfe2939dbb2e7f51508e308bebfec018bb70a01d457a5e4bd82316e432365f2cec2b7bd6973d253e64c10e7d9dcbf11c2e810c84431b19ae6fc3026eb7c",
+    "createdAt": "2026-12-25T20:32:40.673Z"
+  }
+]

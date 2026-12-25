@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cat-mithai",
+    "slug": "mithai",
+    "name": "Mithai",
+    "description": "Timeless classics made with pure desi ghee.",
+    "image": "/images/motichoor-ladoo.jpg",
+    "tone": "peach",
+    "showInShopTabs": true,
+    "order": 1
+  },
+  {
+    "id": "cat-dry-fruit",
+    "slug": "dry-fruit-sweets",
+    "name": "Dry Fruit Sweets",
+    "description": "Rich cashew, almond and pistachio delicacies.",
+    "image": "/images/kaju-katli.jpg",
+    "tone": "blush",
+    "showInShopTabs": false,
+    "order": 2
+  },
+  {
+    "id": "cat-namkeen",
+    "slug": "namkeen",
+    "name": "Namkeen",
+    "description": "Crisp, spiced favourites made for chai time.",
+    "image": "/images/bikaneri-bhujia.jpg",
+    "tone": "sage",
+    "showInShopTabs": true,
+    "order": 3
+  },
+  {
+    "id": "cat-snacks",
+    "slug": "snacks",
+    "name": "Snacks",
+    "description": "Crunchy, tangy nibbles for every craving.",
+    "image": "/images/masala-namkeen.jpg",
+    "tone": "butter",
+    "showInShopTabs": false,
+    "order": 4
+  },
+  {
+    "id": "cat-hampers",
+    "slug": "gift-hampers",
+    "name": "Gift Hampers",
+    "description": "Curated boxes dressed to delight.",
+    "image": "/images/joy-box.jpg",
+    "tone": "peach",
+    "showInShopTabs": true,
+    "order": 5
+  }
+]

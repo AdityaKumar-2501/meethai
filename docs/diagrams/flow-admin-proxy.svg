@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#572538"/>
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a66224"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a5360"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="430" rx="20" fill="#fff8ee"/>
+  <rect x="12" y="12" width="1096" height="406" rx="16" fill="none" stroke="#ead9c8" stroke-width="1.5"/>
+
+  <text x="44" y="48" font-size="11" font-weight="700" letter-spacing="2" fill="#a66224">FLOW 4.4 · STANDALONE ADMIN PROXY</text>
+  <text x="44" y="76" font-size="23" font-weight="800" fill="#572538">Server-to-Server Admin Authentication &amp; Live Mutations</text>
+
+  <!-- Lifeline headers -->
+  <g font-size="12" font-weight="700" fill="#572538" text-anchor="middle">
+    <rect x="48" y="102" width="166" height="42" rx="10" fill="#f8e6a8" stroke="#572538" stroke-opacity="0.25"/>
+    <text x="131" y="127">admin-app UI (:3001)</text>
+
+    <rect x="268" y="102" width="180" height="42" rx="10" fill="#f1d2d4" stroke="#572538" stroke-opacity="0.25"/>
+    <text x="358" y="127">/api/auth/login</text>
+
+    <rect x="502" y="102" width="204" height="42" rx="10" fill="#d8e6c8" stroke="#572538" stroke-opacity="0.25"/>
+    <text x="604" y="127">/api/proxy/[...path]</text>
+
+    <rect x="760" y="102" width="312" height="42" rx="10" fill="#572538"/>
+    <text x="916" y="127" fill="#fff8ee">Storefront /api/internal/admin/* (:3000)</text>
+  </g>
+
+  <!-- Vertical lifelines -->
+  <g stroke="#d8c0aa" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="131" y1="144" x2="131" y2="396"/>
+    <line x1="358" y1="144" x2="358" y2="396"/>
+    <line x1="604" y1="144" x2="604" y2="396"/>
+    <line x1="916" y1="144" x2="916" y2="396"/>
+  </g>
+
+  <!-- Step 1: Login -->
+  <line x1="131" y1="180" x2="352" y2="180" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="148" y="160" width="192" height="17" rx="4" fill="#fff8ee"/>
+  <text x="152" y="173" font-size="11" font-weight="600" fill="#572538">1. POST { email, password }</text>
+
+  <!-- Step 2: Cookie -->
+  <line x1="358" y1="214" x2="137" y2="214" stroke="#7a5360" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <rect x="146" y="194" width="202" height="17" rx="4" fill="#fff8ee"/>
+  <text x="150" y="207" font-size="10.8" font-weight="600" fill="#572538">2. Set mithai_admin_session</text>
+
+  <!-- Step 3: Mutation -->
+  <line x1="131" y1="262" x2="598" y2="262" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="164" y="242" width="388" height="17" rx="4" fill="#fff8ee"/>
+  <text x="170" y="255" font-size="11" font-weight="600" fill="#572538">3. PUT /api/proxy/products/[id] (or /site, /theme, /upload)</text>
+
+  <!-- Step 4: Proxy forwards with secret -->
+  <line x1="604" y1="302" x2="910" y2="302" stroke="#a66224" stroke-width="2.4" marker-end="url(#arrow-gold)"/>
+  <rect x="628" y="281" width="256" height="17" rx="4" fill="#fff8ee"/>
+  <text x="634" y="294" font-size="11" font-weight="700" fill="#a66224">4. Forward + header x-admin-secret</text>
+
+  <!-- Step 5: Persist & revalidate -->
+  <rect x="774" y="318" width="284" height="44" rx="8" fill="#f6cdbb" stroke="#572538" stroke-opacity="0.2"/>
+  <text x="916" y="337" text-anchor="middle" font-size="11" font-weight="700" fill="#572538">5. timingSafeEqual → Zod validate</text>
+  <text x="916" y="353" text-anchor="middle" font-size="10.5" fill="#572538" opacity="0.85">Atomic JSON write + revalidateStorefront()</text>
+
+  <!-- Step 6: Return -->
+  <line x1="916" y1="382" x2="137" y2="382" stroke="#7a5360" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <rect x="330" y="362" width="332" height="17" rx="4" fill="#fff8ee"/>
+  <text x="338" y="375" font-size="11" font-weight="600" fill="#572538">6. 200 OK JSON → UI updates + live toast shown</text>
+</svg>

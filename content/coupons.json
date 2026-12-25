@@ -1,0 +1,18 @@
+[
+  {
+    "code": "SWEET50",
+    "type": "fixed",
+    "value": 50,
+    "minSubtotal": 199,
+    "description": "₹50 off your order",
+    "active": true
+  },
+  {
+    "code": "FESTIVE10",
+    "type": "percent",
+    "value": 10,
+    "minSubtotal": 500,
+    "description": "10% off orders over ₹500",
+    "active": true
+  }
+]

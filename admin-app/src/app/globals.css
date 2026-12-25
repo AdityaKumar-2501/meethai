@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-primary-foreground: var(--theme-primary-foreground);
+  --color-text: var(--theme-text);
+  --color-text-muted: var(--theme-text-muted);
+  --color-border: var(--theme-border);
+  --color-blush: var(--theme-blush);
+  --color-peach: var(--theme-peach);
+  --color-butter: var(--theme-butter);
+  --color-sage: var(--theme-sage);
+  --color-danger: var(--theme-danger);
+
+  --font-display: var(--font-friendly), "Fredoka", system-ui, sans-serif;
+  --font-promo: var(--font-promo), "Titan One", system-ui, sans-serif;
+  --font-sweet: var(--font-sweet), "Chicle", cursive;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --radius-card: var(--theme-radius-card);
+  --radius-banner: var(--theme-radius-banner);
+  --radius-pill: var(--theme-radius-pill);
+}
+
+:root {
+  --theme-background: #fff8ee;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #fff3e2;
+  --theme-primary: #572538;
+  --theme-primary-hover: #421a2a;
+  --theme-primary-foreground: #fff8ee;
+  --theme-text: #572538;
+  --theme-text-muted: #7a5360;
+  --theme-border: #ead9c8;
+  --theme-blush: #f1d2d4;
+  --theme-peach: #f6cdbb;
+  --theme-butter: #f8e6a8;
+  --theme-sage: #d8e6c8;
+  --theme-danger: #b83b4a;
+  --theme-radius-card: 1.25rem;
+  --theme-radius-banner: 1.5rem;
+  --theme-radius-pill: 9999px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain backdrop for editorial warmth */
+.grain-surface {
+  position: relative;
+}
+.grain-surface::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.022;
+  background-image: radial-gradient(var(--theme-primary) 0.55px, transparent 0.55px);
+  background-size: 6px 6px;
+}
+
+::selection {
+  background-color: var(--theme-blush);
+  color: var(--theme-primary);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-promo {
+  font-family: var(--font-promo);
+  letter-spacing: 0.01em;
+}
+
+.font-sweet {
+  font-family: var(--font-sweet);
+  letter-spacing: 0.02em;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth GPU-composited satin marquee ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Calm drifting marigold & rose petals along side margins */
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.7);
+  }
+  25% {
+    transform: translate3d(calc(var(--petal-sway, 22px) * 0.8), 22vh, 0) rotate(68deg) rotateX(40deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--petal-sway, 22px) * -0.55), 52vh, 0) rotate(148deg) rotateX(-34deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--petal-sway, 22px) * 0.7), 82vh, 0) rotate(228deg) rotateX(36deg);
+  }
+  92% {
+    opacity: var(--petal-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 22px) * -0.35), 112vh, 0) rotate(310deg) rotateX(0deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petal-drift var(--petal-duration, 24s) ease-in-out var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-petal {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Admin clean form controls (16px on mobile prevents iOS focus zoom) */
+.input-editorial {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--theme-border);
+  background-color: var(--theme-surface);
+  padding: 0.7rem 0.95rem;
+  font-size: 1rem;
+  color: var(--theme-text);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (min-width: 640px) {
+  .input-editorial {
+    font-size: 0.95rem;
+  }
+}
+
+.input-editorial::placeholder {
+  color: color-mix(in srgb, var(--theme-text-muted) 65%, transparent);
+}
+
+.input-editorial:focus {
+  outline: none;
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 12%, transparent);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--theme-radius-pill);
+  background-color: var(--theme-primary);
+  color: var(--theme-primary-foreground);
+  font-weight: 600;
+  padding: 0.7rem 1.45rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--theme-primary-hover);
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--theme-primary) 55%, transparent);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--theme-radius-pill);
+  border: 1px solid var(--theme-border);
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  font-weight: 600;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--theme-primary);
+  background-color: var(--theme-surface-muted);
+}

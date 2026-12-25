@@ -1,0 +1,213 @@
+{
+  "brand": {
+    "name": "Mithai & Co.",
+    "tagline": "A little box of home, wherever you are.",
+    "logoIcon": "flower",
+    "email": "hello@mithaiandco.in",
+    "phone": "+91 98200 12345",
+    "location": "Mumbai, India",
+    "copyright": "© 2026 Mithai & Co. · Made with joy in India",
+    "socialHandle": "@mithaiandco",
+    "socialUrl": "https://instagram.com",
+    "currency": {
+      "code": "INR",
+      "symbol": "₹",
+      "locale": "en-IN"
+    }
+  },
+  "announcement": {
+    "enabled": true,
+    "text": "A little extra joy: free shipping on orders over ₹799",
+    "href": "/shop"
+  },
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    { "label": "Sweets", "href": "/shop?category=mithai" },
+    { "label": "Namkeen", "href": "/shop?category=namkeen" },
+    { "label": "Gift Hampers", "href": "/shop?category=gift-hampers" },
+    { "label": "About", "href": "/about" }
+  ],
+  "shipping": {
+    "freeShippingThreshold": 799,
+    "flatRate": 49,
+    "estimatedDays": "1–2 business days"
+  },
+  "hero": {
+    "badge": "SMALL BATCH. BIG JOY.",
+    "titleLead": "A Little Sweetness",
+    "titleItalic": "Goes a Long Way!",
+    "subtitle": "Handcrafted mithai, crunchy namkeen and thoughtful gifts for every little celebration.",
+    "primaryCta": { "label": "Shop sweets", "href": "/shop?category=mithai" },
+    "secondaryCta": { "label": "Explore gifts", "href": "/shop?category=gift-hampers" },
+    "image": "/images/hero-platter.jpg",
+    "imageAlt": "Ornate brass platter of silver-leaf Kaju Katli and saffron Motichoor Ladoo",
+    "imageLabel": "01 / THE MITHAI EDIT"
+  },
+  "benefitsStrip": [
+    { "icon": "flower", "text": "HANDCRAFTED IN SMALL BATCHES" },
+    { "icon": "sparkle", "text": "MADE WITH PURE DESI GHEE" },
+    { "icon": "diamond", "text": "PACKED FRESH & GIFT READY" }
+  ],
+  "homeSections": {
+    "categories": {
+      "eyebrow": "01 / THE GOOD STUFF",
+      "title": "Shop by Category",
+      "caption": "Something for every kind of craving."
+    },
+    "bestsellers": {
+      "eyebrow": "02 / THE CROWD FAVOURITES",
+      "title": "Bestsellers",
+      "ctaLabel": "Shop all sweets",
+      "ctaHref": "/shop"
+    },
+    "promoBanner": {
+      "badge": "THE FESTIVE EDIT",
+      "title": "Good things come in gift boxes.",
+      "subtitle": "Handpicked sweets, beautiful packaging and all the joy of showing up with something special.",
+      "ctaLabel": "Explore gift hampers",
+      "ctaHref": "/shop?category=gift-hampers",
+      "image": "/images/joy-box.jpg",
+      "imageAlt": "Luxury burgundy and gold festive gift hamper filled with assorted mithai"
+    },
+    "promises": {
+      "eyebrow": "03 / THE MITHAI & CO. PROMISE",
+      "title": "Why Choose Us",
+      "items": [
+        {
+          "icon": "flower",
+          "title": "Small batches, always",
+          "description": "We make a little at a time, so each box reaches you fresh.",
+          "tone": "sage",
+          "image": "/images/promise-small-batch.jpg"
+        },
+        {
+          "icon": "sparkle",
+          "title": "Ingredients that matter",
+          "description": "Pure desi ghee, real nuts and recipes we grew up with.",
+          "tone": "butter",
+          "image": "/images/promise-ingredients.jpg"
+        },
+        {
+          "icon": "diamond",
+          "title": "Ready to delight",
+          "description": "Thoughtfully packed to travel well, gift well and open beautifully.",
+          "tone": "blush",
+          "image": "/images/promise-gifting.jpg"
+        }
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "04 / WORD AROUND THE TABLE",
+      "title": "Sweet words",
+      "items": [
+        {
+          "id": "t1",
+          "rating": 5,
+          "quote": "The kaju katli tastes just like the kind my nani used to bring home. The box barely lasted the evening!",
+          "author": "Ananya M.",
+          "location": "Mumbai"
+        },
+        {
+          "id": "t2",
+          "rating": 5,
+          "quote": "The Joy Box looked even better in person. It made a lovely first Diwali gift for our neighbours.",
+          "author": "Meera D.",
+          "location": "Bengaluru"
+        },
+        {
+          "id": "t3",
+          "rating": 5,
+          "quote": "That bhujia has the perfect kick. It has officially replaced biscuits at chai time.",
+          "author": "Rohan S.",
+          "location": "Pune"
+        },
+        {
+          "id": "t4",
+          "rating": 5,
+          "quote": "Warm, cardamom-rich gulab jamun without being overly sweet. Arrived sealed and spotless.",
+          "author": "Kabir N.",
+          "location": "Delhi"
+        },
+        {
+          "id": "t5",
+          "rating": 5,
+          "quote": "Ordered ten hampers for a family milestone and everyone messaged asking where they came from.",
+          "author": "Priya K.",
+          "location": "Ahmedabad"
+        },
+        {
+          "id": "t6",
+          "rating": 5,
+          "quote": "The motichoor ladoos are genuinely made with real ghee. You can taste the difference immediately.",
+          "author": "Vikram R.",
+          "location": "Jaipur"
+        }
+      ]
+    },
+    "socialFeed": {
+      "eyebrow": "05 / FROM OUR FEED",
+      "title": "Follow the sweetness",
+      "images": [
+        { "src": "/images/kaju-katli.jpg", "alt": "Silvery Kaju Katli diamonds on ceramic plate", "href": "/products/kaju-katli" },
+        { "src": "/images/motichoor-ladoo.jpg", "alt": "Golden saffron Motichoor Ladoo in brass bowl", "href": "/products/motichoor-ladoo" },
+        { "src": "/images/joy-box.jpg", "alt": "The Joy Box festive mithai hamper", "href": "/products/the-joy-box" },
+        { "src": "/images/gulab-jamun.jpg", "alt": "Syrupy Gulab Jamun garnished with rose petals", "href": "/products/gulab-jamun" }
+      ]
+    }
+  },
+  "shopPage": {
+    "eyebrow": "SOMETHING SWEET, SOMETHING SAVOURY",
+    "title": "The Mithai Shop",
+    "subtitle": "From silvery cashew diamonds to the crunchiest chai-time snacks.",
+    "underPriceFilter": 300
+  },
+  "aboutPage": {
+    "eyebrow": "OUR STORY",
+    "title": "Crafted for the moments worth sharing.",
+    "subtitle": "Born from heirloom family kitchens, we blend slow-cooked purity with thoughtful modern packaging — so every box feels like a warm hug from home.",
+    "paragraphs": [
+      "We started Mithai & Co. with a simple conviction: great Indian sweets shouldn't feel rushed, overly sugary, or locked behind nostalgia. Every batch of cashew katli is stone-ground from whole Goan cashews, every ladoo is rolled in pure A2 desi ghee, and every savoury mix is tempered fresh for the evening chai ritual.",
+      "Because this storefront is built on a modular content engine, every word, palette token, product, and collection you see here can be reconfigured in minutes — from artisanal sweets to specialty coffee, skincare, bakery boxes, or ceramics."
+    ],
+    "stats": [
+      { "value": "100%", "label": "Pure desi ghee & whole nuts" },
+      { "value": "24 hrs", "label": "Batch-to-dispatch freshness" },
+      { "value": "4.9★", "label": "Average customer rating" }
+    ]
+  },
+  "checkout": {
+    "demoNotice": "This demo checkout won't take a payment or place a real external order, but orders are saved to your Admin dashboard.",
+    "paymentMethods": [
+      { "id": "upi", "label": "UPI", "description": "Pay using any UPI app", "inputLabel": "UPI ID", "inputPlaceholder": "name@upi" },
+      { "id": "card", "label": "Credit or debit card", "description": "Visa, Mastercard or RuPay", "inputLabel": "Card number (demo)", "inputPlaceholder": "4111 •••• •••• 1111" },
+      { "id": "cod", "label": "Cash on delivery", "description": "Pay when your order arrives" }
+    ]
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "THE SHOP",
+        "links": [
+          { "label": "Sweets", "href": "/shop?category=mithai" },
+          { "label": "Namkeen", "href": "/shop?category=namkeen" },
+          { "label": "Gift Hampers", "href": "/shop?category=gift-hampers" }
+        ]
+      },
+      {
+        "title": "GOOD TO KNOW",
+        "links": [
+          { "label": "Our story", "href": "/about" },
+          { "label": "Shipping & returns", "href": "/about#shipping" },
+          { "label": "Track your order", "href": "/account" }
+        ]
+      },
+      {
+        "title": "SAY NAMASTE",
+        "links": [
+          { "label": "hello@mithaiandco.in", "href": "mailto:hello@mithaiandco.in" },
+          { "label": "Instagram", "href": "https://instagram.com", "external": true }
+        ]
+      }
+    ]
+  }
+}

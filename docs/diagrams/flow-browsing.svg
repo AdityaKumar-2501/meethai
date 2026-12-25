@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="1120" height="380" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#572538"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="380" rx="20" fill="#fff8ee"/>
+  <rect x="12" y="12" width="1096" height="356" rx="16" fill="none" stroke="#ead9c8" stroke-width="1.5"/>
+
+  <text x="44" y="50" font-size="11" font-weight="700" letter-spacing="2" fill="#a66224">FLOW 4.1 · STOREFRONT DISCOVERY</text>
+  <text x="44" y="78" font-size="23" font-weight="800" fill="#572538">Browsing, Hotspot Quick View, Unwrap &amp; Bag State</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="122" width="190" height="106" rx="14" fill="#f1d2d4" stroke="#572538" stroke-opacity="0.2"/>
+  <circle cx="70" cy="148" r="12" fill="#572538"/><text x="70" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#fff8ee">1</text>
+  <text x="90" y="153" font-size="13.5" font-weight="700" fill="#572538">Visitor Lands</text>
+  <text x="58" y="178" font-size="11.5" fill="#572538" opacity="0.85">RootLayout SSR reads</text>
+  <text x="58" y="195" font-size="11.5" fill="#572538" opacity="0.85">site, theme, categories,</text>
+  <text x="58" y="212" font-size="11.5" fill="#572538" opacity="0.85">&amp; active products JSON</text>
+
+  <!-- Step 2 -->
+  <rect x="266" y="122" width="190" height="106" rx="14" fill="#f8e6a8" stroke="#572538" stroke-opacity="0.2"/>
+  <circle cx="292" cy="148" r="12" fill="#572538"/><text x="292" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#fff8ee">2</text>
+  <text x="312" y="153" font-size="13.5" font-weight="700" fill="#572538">Theme Injected</text>
+  <text x="280" y="178" font-size="11.5" fill="#572538" opacity="0.85">CSS custom properties</text>
+  <text x="280" y="195" font-size="11.5" fill="#572538" opacity="0.85">applied on &lt;html&gt; +</text>
+  <text x="280" y="212" font-size="11.5" fill="#572538" opacity="0.85">JaaliAmbientCanvas mounts</text>
+
+  <!-- Step 3 -->
+  <rect x="488" y="122" width="190" height="106" rx="14" fill="#d8e6c8" stroke="#572538" stroke-opacity="0.2"/>
+  <circle cx="514" cy="148" r="12" fill="#572538"/><text x="514" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#fff8ee">3</text>
+  <text x="534" y="153" font-size="13.5" font-weight="700" fill="#572538">StoreProvider</text>
+  <text x="502" y="178" font-size="11.5" fill="#572538" opacity="0.85">Hydrates cart, wishlist,</text>
+  <text x="502" y="195" font-size="11.5" fill="#572538" opacity="0.85">coupon from localStorage</text>
+  <text x="502" y="212" font-size="11.5" fill="#572538" opacity="0.85">+ GET /api/auth/me</text>
+
+  <!-- Step 4 (branches) -->
+  <rect x="720" y="102" width="356" height="236" rx="16" fill="#ffffff" stroke="#572538" stroke-width="1.4"/>
+  <text x="740" y="128" font-size="12" font-weight="700" letter-spacing="1.2" fill="#a66224">INTERACTIVE ACTIONS</text>
+
+  <rect x="738" y="142" width="320" height="36" rx="8" fill="#f6cdbb"/>
+  <text x="752" y="164" font-size="12" font-weight="600" fill="#572538">Hero Hotspot Pin → Opens Quick View Modal</text>
+
+  <rect x="738" y="186" width="320" height="36" rx="8" fill="#f1d2d4"/>
+  <text x="752" y="208" font-size="12" font-weight="600" fill="#572538">Scroll / Tap Seal → Unwrap Parts Silk Doors</text>
+
+  <rect x="738" y="230" width="320" height="36" rx="8" fill="#f8e6a8"/>
+  <text x="752" y="252" font-size="12" font-weight="600" fill="#572538">Nav Tab (?category=) → Active Underline Slides</text>
+
+  <rect x="738" y="274" width="320" height="44" rx="8" fill="#572538"/>
+  <text x="752" y="294" font-size="12" font-weight="700" fill="#f8e6a8">Add to Cart (Allowed While Logged Out)</text>
+  <text x="752" y="309" font-size="10.5" fill="#fff8ee" opacity="0.86">Saves localStorage · Shows toast · Bounces Bag badge</text>
+
+  <!-- Connectors -->
+  <line x1="234" y1="175" x2="262" y2="175" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="456" y1="175" x2="484" y2="175" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="678" y1="175" x2="716" y2="175" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bottom note -->
+  <rect x="44" y="264" width="634" height="58" rx="12" fill="#fff3e2" stroke="#ead9c8"/>
+  <text x="64" y="289" font-size="12.5" font-weight="700" fill="#572538">Zero friction before checkout</text>
+  <text x="64" y="308" font-size="11.5" fill="#7a5360">Visitors browse, search, filter, save wishlists, and build their bag immediately. Authentication is enforced only when placing an order.</text>
+</svg>

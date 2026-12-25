@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#572538"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8c2432"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="420" rx="20" fill="#fff8ee"/>
+  <rect x="12" y="12" width="1096" height="396" rx="16" fill="none" stroke="#ead9c8" stroke-width="1.5"/>
+
+  <text x="44" y="48" font-size="11" font-weight="700" letter-spacing="2" fill="#a66224">FLOW 4.3 · CHECKOUT &amp; ATOMIC STOCK</text>
+  <text x="44" y="76" font-size="23" font-weight="800" fill="#572538">Cart, Coupon Validation &amp; Auth-Gated Order Creation</text>
+
+  <!-- Box 1: Bag -->
+  <rect x="44" y="122" width="176" height="96" rx="14" fill="#f8e6a8" stroke="#572538" stroke-opacity="0.2"/>
+  <text x="132" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#572538">/bag</text>
+  <text x="132" y="174" text-anchor="middle" font-size="11.5" fill="#572538" opacity="0.85">Apply SWEET50</text>
+  <text x="132" y="191" text-anchor="middle" font-size="11" fill="#572538" opacity="0.75">POST /api/coupons/validate</text>
+
+  <!-- Box 2: Gate Check -->
+  <rect x="256" y="114" width="186" height="112" rx="14" fill="#f1d2d4" stroke="#572538" stroke-width="1.5"/>
+  <text x="349" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#572538">Checkout Auth Gate</text>
+  <text x="349" y="166" text-anchor="middle" font-size="11.5" fill="#572538" opacity="0.85">getCurrentCustomer()</text>
+  <text x="349" y="185" text-anchor="middle" font-size="11" fill="#572538" opacity="0.8">UI gate + Server 401</text>
+  <text x="349" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8c2432">Guest cannot place order</text>
+
+  <!-- Redirect branch down -->
+  <rect x="238" y="276" width="222" height="82" rx="12" fill="#fff2f3" stroke="#b83b4a" stroke-width="1.2"/>
+  <text x="349" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8c2432">If Logged Out (401)</text>
+  <text x="349" y="322" text-anchor="middle" font-size="11" fill="#572538">Redirect /login?next=/checkout</text>
+  <text x="349" y="339" text-anchor="middle" font-size="11" fill="#7a5360">Bag stays saved in localStorage</text>
+
+  <!-- Box 3: Server Pricing -->
+  <rect x="478" y="122" width="194" height="96" rx="14" fill="#f6cdbb" stroke="#572538" stroke-opacity="0.2"/>
+  <text x="575" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#572538">Server Price Authority</text>
+  <text x="575" y="172" text-anchor="middle" font-size="11.5" fill="#572538" opacity="0.85">resolveOrderItems()</text>
+  <text x="575" y="189" text-anchor="middle" font-size="11.5" fill="#572538" opacity="0.85">calculateTotals() + coupon</text>
+
+  <!-- Box 4: Stock decrement -->
+  <rect x="708" y="122" width="184" height="96" rx="14" fill="#d8e6c8" stroke="#572538" stroke-opacity="0.2"/>
+  <text x="800" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#572538">Atomic Stock Lock</text>
+  <text x="800" y="172" text-anchor="middle" font-size="11.5" fill="#572538" opacity="0.85">Check all qty &lt;= stock</text>
+  <text x="800" y="189" text-anchor="middle" font-size="11.5" fill="#572538" opacity="0.85">before mutating file</text>
+
+  <!-- Over-stock error -->
+  <rect x="702" y="276" width="196" height="82" rx="12" fill="#fff2f3" stroke="#b83b4a" stroke-width="1.2"/>
+  <text x="800" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8c2432">If Shortage (409)</text>
+  <text x="800" y="322" text-anchor="middle" font-size="11" fill="#572538">No variant mutated</text>
+  <text x="800" y="339" text-anchor="middle" font-size="11" fill="#7a5360">Returns descriptive error</text>
+
+  <!-- Box 5: Save Order -->
+  <rect x="928" y="122" width="148" height="96" rx="14" fill="#572538"/>
+  <text x="1002" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#f8e6a8">Save Order (201)</text>
+  <text x="1002" y="171" text-anchor="middle" font-size="11" fill="#fff8ee">Attach session userId</text>
+  <text x="1002" y="188" text-anchor="middle" font-size="11" fill="#fff8ee">Clear cart + Modal</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="170" x2="252" y2="170" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="442" y1="170" x2="474" y2="170" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="672" y1="170" x2="704" y2="170" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="892" y1="170" x2="924" y2="170" stroke="#572538" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="349" y1="226" x2="349" y2="272" stroke="#8c2432" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="800" y1="218" x2="800" y2="272" stroke="#8c2432" stroke-width="2" marker-end="url(#arrow-red)"/>
+</svg>

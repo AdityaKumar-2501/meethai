@@ -1,0 +1,27 @@
+{
+  "colors": {
+    "background": "#fff8ee",
+    "surface": "#ffffff",
+    "surfaceMuted": "#fff3e2",
+    "primary": "#572538",
+    "primaryHover": "#421a2a",
+    "primaryForeground": "#fff8ee",
+    "text": "#572538",
+    "textMuted": "#7a5360",
+    "border": "#ead9c8",
+    "blush": "#f1d2d4",
+    "peach": "#f6cdbb",
+    "butter": "#f8e6a8",
+    "sage": "#d8e6c8",
+    "danger": "#b83b4a"
+  },
+  "typography": {
+    "displayFont": "Fredoka / Titan One / Chicle",
+    "bodyFont": "Plus Jakarta Sans"
+  },
+  "radii": {
+    "card": "1.25rem",
+    "banner": "1.5rem",
+    "pill": "9999px"
+  }
+}

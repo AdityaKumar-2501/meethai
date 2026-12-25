@@ -1,0 +1,250 @@
+[
+  {
+    "id": "prod-kaju-katli",
+    "slug": "kaju-katli",
+    "name": "Kaju Katli",
+    "shortDescription": "Silvery cashew diamonds",
+    "description": "Pure cashews, gently cooked and finished with silver leaf. Each delicate diamond is smooth, nutty and just sweet enough.",
+    "category": "mithai",
+    "tags": [
+      "dry-fruit-sweets",
+      "mithai",
+      "bestseller"
+    ],
+    "badge": "BESTSELLER",
+    "eyebrow": "THE MITHAI EDIT",
+    "rating": 4.9,
+    "reviewLabel": "Customer favourite",
+    "images": [
+      "/images/kaju-katli.jpg",
+      "/images/hero-platter.jpg",
+      "/images/joy-box.jpg"
+    ],
+    "variants": [
+      {
+        "id": "kk-250",
+        "label": "250 g",
+        "price": 349,
+        "stock": 40
+      },
+      {
+        "id": "kk-500",
+        "label": "500 g",
+        "price": 669,
+        "stock": 25
+      },
+      {
+        "id": "kk-1000",
+        "label": "1 kg",
+        "price": 1299,
+        "stock": 11
+      }
+    ],
+    "ingredients": "Contains cashews, cane sugar, pure desi ghee, cardamom, edible silver leaf (varq).",
+    "shippingNote": "Packed fresh · Ships in 1–2 business days",
+    "bestseller": true,
+    "active": true
+  },
+  {
+    "id": "prod-motichoor-ladoo",
+    "slug": "motichoor-ladoo",
+    "name": "Motichoor Ladoo",
+    "shortDescription": "Tiny pearls, pure ghee",
+    "description": "Delicate golden boondi pearls slow-fried in pure desi ghee, soaked in saffron-cardamom syrup, and hand-rolled with roasted melon seeds and pistachios.",
+    "category": "mithai",
+    "tags": [
+      "mithai",
+      "bestseller"
+    ],
+    "badge": "",
+    "eyebrow": "THE MITHAI EDIT",
+    "rating": 4.8,
+    "reviewLabel": "Festive classic",
+    "images": [
+      "/images/motichoor-ladoo.jpg",
+      "/images/hero-platter.jpg",
+      "/images/joy-box.jpg"
+    ],
+    "variants": [
+      {
+        "id": "ml-250",
+        "label": "250 g",
+        "price": 279,
+        "stock": 49
+      },
+      {
+        "id": "ml-500",
+        "label": "500 g",
+        "price": 529,
+        "stock": 30
+      },
+      {
+        "id": "ml-1000",
+        "label": "1 kg",
+        "price": 999,
+        "stock": 16
+      }
+    ],
+    "ingredients": "Contains gram flour (besan), pure desi ghee, sugar, pistachios, saffron, melon seeds.",
+    "shippingNote": "Packed fresh · Ships in 1–2 business days",
+    "bestseller": true,
+    "active": true
+  },
+  {
+    "id": "prod-gulab-jamun",
+    "slug": "gulab-jamun",
+    "name": "Gulab Jamun",
+    "shortDescription": "Slow-soaked & syrupy",
+    "description": "Velvety khoya spheres gently simmered until deeply caramelized, then steeped in fragrant rose, saffron, and green cardamom sugar syrup.",
+    "category": "mithai",
+    "tags": [
+      "mithai",
+      "bestseller"
+    ],
+    "badge": "",
+    "eyebrow": "THE MITHAI EDIT",
+    "rating": 4.9,
+    "reviewLabel": "Melt-in-mouth",
+    "images": [
+      "/images/gulab-jamun.jpg",
+      "/images/joy-box.jpg",
+      "/images/hero-platter.jpg"
+    ],
+    "variants": [
+      {
+        "id": "gj-500",
+        "label": "6 pcs (500 g)",
+        "price": 299,
+        "stock": 35
+      },
+      {
+        "id": "gj-1000",
+        "label": "12 pcs (1 kg)",
+        "price": 559,
+        "stock": 20
+      }
+    ],
+    "ingredients": "Contains milk solids (khoya), flour, ghee, sugar, rose water, green cardamom, saffron.",
+    "shippingNote": "Sealed tin for leak-proof transit · Ships in 1–2 business days",
+    "bestseller": true,
+    "active": true
+  },
+  {
+    "id": "prod-bikaneri-bhujia",
+    "slug": "bikaneri-bhujia",
+    "name": "Bikaneri Bhujia",
+    "shortDescription": "Golden, spicy & crisp",
+    "description": "Fine strands of moth-bean and gram flour crisp-fried and tumbled with black pepper, roasted cumin, and warm desert spices for the ultimate chai companion.",
+    "category": "namkeen",
+    "tags": [
+      "namkeen",
+      "snacks",
+      "bestseller"
+    ],
+    "badge": "",
+    "eyebrow": "THE CHAI-TIME EDIT",
+    "rating": 4.8,
+    "reviewLabel": "Chai-time icon",
+    "images": [
+      "/images/bikaneri-bhujia.jpg",
+      "/images/masala-namkeen.jpg"
+    ],
+    "variants": [
+      {
+        "id": "bb-200",
+        "label": "200 g",
+        "price": 169,
+        "stock": 80
+      },
+      {
+        "id": "bb-400",
+        "label": "400 g",
+        "price": 319,
+        "stock": 45
+      }
+    ],
+    "ingredients": "Contains moth bean flour, gram flour, cold-pressed oil, black pepper, clove, ginger powder.",
+    "shippingNote": "Nitrogen-flushed crisp pouch · Ships in 1–2 business days",
+    "bestseller": true,
+    "active": true
+  },
+  {
+    "id": "prod-masala-namkeen",
+    "slug": "masala-namkeen",
+    "name": "Masala Namkeen",
+    "shortDescription": "A tangy teatime mix",
+    "description": "A vibrant house-blend of crunchy sev, golden peanuts, crisp mathri bites, fried lentils, and fragrant curry leaves dusted with zesty chaat masala.",
+    "category": "namkeen",
+    "tags": [
+      "namkeen",
+      "snacks"
+    ],
+    "badge": "",
+    "eyebrow": "THE CHAI-TIME EDIT",
+    "rating": 4.7,
+    "reviewLabel": "Crowd pleaser",
+    "images": [
+      "/images/masala-namkeen.jpg",
+      "/images/bikaneri-bhujia.jpg"
+    ],
+    "variants": [
+      {
+        "id": "mn-250",
+        "label": "250 g",
+        "price": 199,
+        "stock": 65
+      },
+      {
+        "id": "mn-500",
+        "label": "500 g",
+        "price": 379,
+        "stock": 30
+      }
+    ],
+    "ingredients": "Contains peanuts, gram flour, rice flakes, curry leaves, black salt, mango powder, chili.",
+    "shippingNote": "Resealable kraft pouch · Ships in 1–2 business days",
+    "bestseller": false,
+    "active": true
+  },
+  {
+    "id": "prod-the-joy-box",
+    "slug": "the-joy-box",
+    "name": "The Joy Box",
+    "shortDescription": "An assorted mithai hamper",
+    "description": "Our signature plum-and-gold embossed keepsake box curated with Kaju Katli, Motichoor Ladoo, Pistachio Rolls, Almond Barfi, and slow-soaked Gulab Jamun.",
+    "category": "gift-hampers",
+    "tags": [
+      "gift-hampers",
+      "dry-fruit-sweets",
+      "mithai",
+      "bestseller"
+    ],
+    "badge": "BESTSELLER",
+    "eyebrow": "THE FESTIVE EDIT",
+    "rating": 4.9,
+    "reviewLabel": "Gift-ready favourite",
+    "images": [
+      "/images/joy-box.jpg",
+      "/images/hero-platter.jpg",
+      "/images/kaju-katli.jpg"
+    ],
+    "variants": [
+      {
+        "id": "jb-500",
+        "label": "Classic (500 g)",
+        "price": 899,
+        "stock": 28
+      },
+      {
+        "id": "jb-1000",
+        "label": "Grand (1 kg)",
+        "price": 1649,
+        "stock": 14
+      }
+    ],
+    "ingredients": "Contains cashews, almonds, pistachios, pure desi ghee, milk solids, saffron, edible silver leaf.",
+    "shippingNote": "Includes handwritten gift note · Ships in 1–2 business days",
+    "bestseller": false,
+    "active": true
+  }
+]
