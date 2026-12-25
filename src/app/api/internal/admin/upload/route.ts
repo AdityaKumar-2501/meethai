@@ -36,6 +36,20 @@ export async function POST(req: Request) {
       );
     }
     const buffer = Buffer.from(await file.arrayBuffer());
+
+    // On serverless hosts (e.g. Vercel) the local filesystem is read-only;
+    // fall back to returning an inline data URL so admin uploads still work immediately.
+    if (process.env.VERCEL) {
+      if (file.size > 1.5 * 1024 * 1024) {
+        return NextResponse.json(
+          { error: "On Vercel demo storage, keep uploaded images under 1.5 MB (or paste a hosted image URL)." },
+          { status: 400 }
+        );
+      }
+      const dataUrl = `data:${file.type};base64,${buffer.toString("base64")}`;
+      return NextResponse.json({ url: dataUrl });
+    }
+
     const safeName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}${ext}`;
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadDir, { recursive: true });

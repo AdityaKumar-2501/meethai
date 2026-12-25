@@ -68,10 +68,11 @@ Create **two Vercel projects** connected to the same Git repository:
 
 ### Project 1 — Public Storefront
 - **Root Directory:** `./` (leave empty / default)
+- **Connect Upstash Redis (free tier)** via **Vercel Storage → Marketplace → Upstash Redis** on this project — Vercel automatically adds `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Our factory in `src/lib/repositories/index.ts` automatically switches to `UpstashRedisStoreRepository` (auto-seeding from `content/*.json` on first load) and falls back to local JSON files on your computer!
 - **Environment Variables:**
   - `ADMIN_API_SECRET` — generate a long random secret (must match Project 2)
   - `CUSTOMER_SESSION_SECRET` — long random string
-  - `STORAGE_ADAPTER=json` *(swap to Postgres/Prisma/Supabase later for persistent serverless writes)*
+  - `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` — auto-populated by Vercel Upstash integration
   - `CHECKOUT_ADAPTER=demo` *(swap to Razorpay/Stripe later)*
 
 ### Project 2 — Private Admin Studio

@@ -43,7 +43,12 @@ export function slugify(input: string): string {
 
 export function safeImageSrc(src: string | undefined): string {
   if (!src) return "/images/kaju-katli.jpg";
-  if (src.startsWith("/") || src.startsWith("https://") || src.startsWith("http://")) {
+  if (
+    src.startsWith("/") ||
+    src.startsWith("https://") ||
+    src.startsWith("http://") ||
+    src.startsWith("data:image/")
+  ) {
     return src;
   }
   return "/images/kaju-katli.jpg";

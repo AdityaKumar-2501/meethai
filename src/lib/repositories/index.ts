@@ -1,4 +1,5 @@
 import { JsonStoreRepository } from "./json-store";
+import { UpstashRedisStoreRepository } from "./upstash-store";
 import type { CheckoutAdapter, StoreRepository } from "./types";
 
 class DemoCheckoutAdapter implements CheckoutAdapter {
@@ -22,11 +23,20 @@ let cachedCheckout: CheckoutAdapter | null = null;
 
 /**
  * Dependency factory for storage.
- * When migrating to Prisma/Postgres/Supabase, switch on process.env.STORAGE_ADAPTER here.
+ * Automatically uses Upstash Redis on Vercel whenever `UPSTASH_REDIS_REST_URL`
+ * and `UPSTASH_REDIS_REST_TOKEN` are set, and falls back to `content/*.json` locally.
  */
 export function getStoreRepository(): StoreRepository {
   if (!cachedRepo) {
-    cachedRepo = new JsonStoreRepository();
+    const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+    const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+    const adapter = process.env.STORAGE_ADAPTER?.toLowerCase();
+
+    if ((adapter === "upstash" || !adapter || adapter === "json") && redisUrl && redisToken) {
+      cachedRepo = new UpstashRedisStoreRepository(redisUrl, redisToken);
+    } else {
+      cachedRepo = new JsonStoreRepository();
+    }
   }
   return cachedRepo;
 }
