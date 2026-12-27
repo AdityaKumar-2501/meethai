@@ -71,6 +71,35 @@ export function ContentTab({
               className="input-editorial"
             />
           </div>
+          <div>
+            <label className="block text-xs font-bold mb-1">Support phone</label>
+            <input
+              value={draft.brand.phone}
+              onChange={(e) =>
+                setDraft({ ...draft, brand: { ...draft.brand, phone: e.target.value } })
+              }
+              className="input-editorial"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold mb-1">
+              WhatsApp Business number
+            </label>
+            <input
+              placeholder="+91 98200 12345"
+              value={draft.brand.whatsappNumber ?? ""}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  brand: { ...draft.brand, whatsappNumber: e.target.value },
+                })
+              }
+              className="input-editorial"
+            />
+            <p className="mt-1 text-[11px] text-[var(--color-text-muted)]">
+              Used for product queries, order help, and confirmation sharing. Include country code.
+            </p>
+          </div>
           <div className="sm:col-span-2">
             <label className="block text-xs font-bold mb-1">Announcement bar text</label>
             <input

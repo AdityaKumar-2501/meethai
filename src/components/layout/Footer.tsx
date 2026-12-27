@@ -11,10 +11,12 @@ import {
   Instagram,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
 } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { useStore } from "@/components/providers/StoreProvider";
+import { buildGeneralWhatsAppQueryUrl } from "@/lib/whatsapp";
 import { formatMoney } from "@/lib/utils";
 import { SILK_EASE, SOFT_VIEWPORT } from "@/lib/motion";
 
@@ -87,6 +89,15 @@ export function Footer() {
               Made in small batches with pure desi ghee, whole roasted nuts, and recipes meant for celebrating everyday moments.
             </p>
             <div className="mt-5 flex items-center gap-2.5">
+              <a
+                href={buildGeneralWhatsAppQueryUrl(site)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-primary)]/18 bg-white text-[#1f7a4d] transition hover:-translate-y-0.5 hover:bg-[#1f7a4d] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
               <a
                 href={site.brand.socialUrl}
                 target="_blank"

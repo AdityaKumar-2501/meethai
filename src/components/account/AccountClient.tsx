@@ -7,12 +7,16 @@ import { motion } from "framer-motion";
 import {
   AlertCircle,
   Box,
+  Check,
   CheckCircle2,
   Clock,
+  FileText,
+  Loader2,
   LogOut,
   Mail,
-  MapPin,
+  MessageCircle,
   Package,
+  Pencil,
   Phone,
   RefreshCw,
   ShoppingBag,
@@ -21,6 +25,10 @@ import {
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import type { Order, OrderStatus } from "@/lib/schemas";
+import {
+  buildOrderWhatsAppConfirmationUrl,
+  buildOrderWhatsAppQueryUrl,
+} from "@/lib/whatsapp";
 import { cn, formatMoney, safeImageSrc } from "@/lib/utils";
 
 const STATUS_META: Record<
@@ -89,12 +97,72 @@ function formatPaymentMethod(method: Order["paymentMethod"]): string {
 
 export function AccountClient() {
   const router = useRouter();
-  const { site, user, authLoading, refreshUser, logoutCustomer } = useStore();
+  const { site, user, authLoading, setUser, refreshUser, logoutCustomer } = useStore();
 
   const [orders, setOrders] = useState<Order[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [ordersError, setOrdersError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+
+  // Personal details editor state (NO address section for user account)
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [profileName, setProfileName] = useState("");
+  const [profileEmail, setProfileEmail] = useState("");
+  const [profilePhone, setProfilePhone] = useState("");
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileError, setProfileError] = useState<string | null>(null);
+  const [profileSaved, setProfileSaved] = useState(false);
+
+  const openProfileEditor = () => {
+    if (!user) return;
+    setProfileName(user.name);
+    setProfileEmail(user.email);
+    setProfilePhone(user.phone);
+    setProfileError(null);
+    setProfileSaved(false);
+    setEditingProfile(true);
+  };
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setProfileError(null);
+    setProfileSaved(false);
+    setSavingProfile(true);
+    try {
+      const res = await fetch("/api/account/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: profileName,
+          email: profileEmail,
+          phone: profilePhone,
+        }),
+      });
+      if (res.status === 401) {
+        await refreshUser();
+        setEditingProfile(false);
+        return;
+      }
+      const data = (await res.json()) as {
+        user?: { id: string; name: string; email: string; phone: string; createdAt: string };
+        error?: string;
+      };
+      if (!res.ok || !data.user) {
+        setProfileError(
+          data.error ?? "Could not save your details. Check your inputs and try again."
+        );
+        return;
+      }
+      setUser(data.user);
+      setEditingProfile(false);
+      setProfileSaved(true);
+      window.setTimeout(() => setProfileSaved(false), 4000);
+    } catch {
+      setProfileError("Could not reach the server. Check your connection and try again.");
+    } finally {
+      setSavingProfile(false);
+    }
+  };
 
   const loadOrders = useCallback(async () => {
     setOrdersLoading(true);
@@ -217,6 +285,16 @@ export function AccountClient() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {!editingProfile && (
+                  <button
+                    type="button"
+                    onClick={openProfileEditor}
+                    className="btn-outline !bg-[var(--color-surface)] min-h-[44px]"
+                  >
+                    <Pencil className="w-4 h-4" />
+                    <span>Edit details</span>
+                  </button>
+                )}
                 <Link href="/shop" className="btn-primary min-h-[44px]">
                   <ShoppingBag className="w-4 h-4" />
                   <span>Shop sweets</span>
@@ -232,6 +310,125 @@ export function AccountClient() {
                 </button>
               </div>
             </div>
+
+            {profileSaved && !editingProfile && (
+              <div
+                role="status"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-sage)] border border-[var(--color-primary)]/12 px-4 py-2 text-xs font-bold text-[var(--color-primary)]"
+              >
+                <Check className="w-4 h-4 shrink-0" />
+                <span>Personal details updated</span>
+              </div>
+            )}
+
+            {editingProfile && (
+              <form
+                onSubmit={handleSaveProfile}
+                className="mt-6 pt-6 border-t border-[var(--color-primary)]/12 space-y-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-xl font-bold text-[var(--color-primary)]">
+                    Personal details
+                  </h3>
+                  <p className="text-xs text-[var(--color-text-muted)]">
+                    Delivery details are entered at checkout
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label
+                      htmlFor="profile-name"
+                      className="block text-xs font-bold text-[var(--color-primary)] mb-1.5"
+                    >
+                      Full name
+                    </label>
+                    <input
+                      id="profile-name"
+                      required
+                      minLength={2}
+                      value={profileName}
+                      onChange={(e) => {
+                        setProfileName(e.target.value);
+                        setProfileError(null);
+                      }}
+                      className="input-editorial min-h-[44px]"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="profile-email"
+                      className="block text-xs font-bold text-[var(--color-primary)] mb-1.5"
+                    >
+                      Email address
+                    </label>
+                    <input
+                      id="profile-email"
+                      type="email"
+                      required
+                      value={profileEmail}
+                      onChange={(e) => {
+                        setProfileEmail(e.target.value);
+                        setProfileError(null);
+                      }}
+                      className="input-editorial min-h-[44px]"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="profile-phone"
+                      className="block text-xs font-bold text-[var(--color-primary)] mb-1.5"
+                    >
+                      Mobile number
+                    </label>
+                    <input
+                      id="profile-phone"
+                      type="tel"
+                      required
+                      minLength={7}
+                      value={profilePhone}
+                      onChange={(e) => {
+                        setProfilePhone(e.target.value);
+                        setProfileError(null);
+                      }}
+                      className="input-editorial min-h-[44px]"
+                    />
+                  </div>
+                </div>
+
+                {profileError && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2 rounded-xl bg-[#fff2f3] border border-[var(--color-danger)]/35 px-3.5 py-2.5 text-xs font-semibold text-[#8c2432]"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--color-danger)]" />
+                    <span>{profileError}</span>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="submit"
+                    disabled={savingProfile}
+                    className="btn-primary min-h-[44px]"
+                  >
+                    {savingProfile && <Loader2 className="w-4 h-4 animate-spin" />}
+                    <span>{savingProfile ? "Saving..." : "Save details"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingProfile}
+                    onClick={() => {
+                      setEditingProfile(false);
+                      setProfileError(null);
+                    }}
+                    className="btn-outline !bg-[var(--color-surface)] min-h-[44px]"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
           </motion.section>
 
           {/* Order history section */}
@@ -298,7 +495,7 @@ export function AccountClient() {
                   No orders yet
                 </h3>
                 <p className="mt-2 text-sm text-[var(--color-text-muted)] max-w-md mx-auto">
-                  Orders you place will show up here with delivery addresses and live status
+                  Orders you place will show up here with shareable receipts and live status
                   updates.
                 </p>
                 <Link href="/shop" className="btn-primary mt-6 min-h-[44px]">
@@ -386,22 +583,44 @@ export function AccountClient() {
                           ))}
                         </ul>
 
-                        {/* Delivery & totals footer */}
+                        {/* Payment, actions & totals footer */}
                         <div className="pt-4 border-t border-[var(--color-border)]/70 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs text-[var(--color-text-muted)]">
-                          <div className="flex items-start gap-2 max-w-md">
-                            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[var(--color-primary)]" />
+                          <div className="space-y-3">
                             <div>
                               <p className="font-semibold text-[var(--color-primary)]">
                                 {order.customer.name} · {order.customer.phone}
                               </p>
                               <p className="mt-0.5">
-                                {order.customer.address}, {order.customer.city} –{" "}
-                                {order.customer.pincode}
-                              </p>
-                              <p className="mt-0.5">
                                 Paid via {formatPaymentMethod(order.paymentMethod)}
                                 {order.couponCode ? ` · Coupon ${order.couponCode}` : ""}
                               </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Link
+                                href={`/orders/${order.id}`}
+                                className="btn-outline !py-1.5 !px-3.5 !text-xs min-h-[38px]"
+                              >
+                                <FileText className="w-3.5 h-3.5" />
+                                <span>View receipt</span>
+                              </Link>
+                              <a
+                                href={buildOrderWhatsAppConfirmationUrl(order, site)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-[#1f7a4d] hover:bg-[#18633e] text-white font-semibold px-3.5 py-1.5 text-xs min-h-[38px] transition-colors"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5" />
+                                <span>Share receipt</span>
+                              </a>
+                              <a
+                                href={buildOrderWhatsAppQueryUrl(order, site)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-outline !py-1.5 !px-3.5 !text-xs min-h-[38px]"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5" />
+                                <span>Order query</span>
+                              </a>
                             </div>
                           </div>
 

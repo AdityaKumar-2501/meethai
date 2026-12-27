@@ -230,6 +230,37 @@ export class JsonStoreRepository implements StoreRepository {
     });
   }
 
+  async updateUser(params: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+  }): Promise<User> {
+    const normalizedEmail = params.email.trim().toLowerCase();
+    return withLock("users.json", async () => {
+      const all = await readUsersSafe();
+      const idx = all.findIndex((u) => u.id === params.id);
+      if (idx < 0) {
+        throw new Error("Account not found.");
+      }
+      const conflict = all.some(
+        (u) => u.id !== params.id && u.email.toLowerCase() === normalizedEmail
+      );
+      if (conflict) {
+        throw new Error("An account with this email already exists.");
+      }
+      const updated = userSchema.parse({
+        ...all[idx],
+        name: params.name.trim(),
+        email: normalizedEmail,
+        phone: params.phone.trim(),
+      });
+      all[idx] = updated;
+      await writeJsonAtomic("users.json", all);
+      return updated;
+    });
+  }
+
   async listOrders(): Promise<Order[]> {
     const raw = await readJson<unknown[]>("orders.json");
     return raw
@@ -240,6 +271,11 @@ export class JsonStoreRepository implements StoreRepository {
   async listOrdersByUser(userId: string): Promise<Order[]> {
     const all = await this.listOrders();
     return all.filter((o) => o.userId === userId);
+  }
+
+  async getOrderById(id: string): Promise<Order | null> {
+    const all = await this.listOrders();
+    return all.find((o) => o.id === id) ?? null;
   }
 
   async createOrder(order: Order): Promise<Order> {

@@ -14,5 +14,13 @@
     "phone": "123123123",
     "passwordHash": "b5be5ed3622b1ee9efbf18c0854f0136:8d726cfe2939dbb2e7f51508e308bebfec018bb70a01d457a5e4bd82316e432365f2cec2b7bd6973d253e64c10e7d9dcbf11c2e810c84431b19ae6fc3026eb7c",
     "createdAt": "2026-12-25T20:32:40.673Z"
+  },
+  {
+    "id": "usr-1e11b173-f40a-48eb-8ec4-15ef08ce474d",
+    "name": "adii",
+    "email": "b@b.com",
+    "phone": "+91 90000 00000",
+    "passwordHash": "8c785f4e5ca8d07f0ed356b8107bf85b:8e77f4ea149644c96fded4ac31e0e183bce04024ec8844dc64367cd2d3cfdf559d599ff85886f7862f14fd34ee7f81166d9bed7f07a6bc3148f180601e46403c",
+    "createdAt": "2026-12-27T07:44:42.366Z"
   }
 ]

@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Heart, Star, ZoomIn } from "lucide-react";
+import { ArrowRight, Heart, MessageCircle, Star, ZoomIn } from "lucide-react";
 import type { Product, SiteConfig } from "@/lib/schemas";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { useStore } from "@/components/providers/StoreProvider";
+import { buildProductWhatsAppQueryUrl } from "@/lib/whatsapp";
 import { cn, formatMoney, safeImageSrc } from "@/lib/utils";
 import { ProductCard } from "@/components/store/ProductCard";
 import { RibbonCurtain } from "@/components/motion/RibbonCurtain";
@@ -194,6 +195,22 @@ export function ProductDetailClient({
             <BrandIcon name="flower" className="w-4 h-4 text-[var(--color-primary)]" />
             {product.shippingNote || `Packed fresh · Ships in ${site.shipping.estimatedDays}`}
           </p>
+
+          <div className="mt-4">
+            <a
+              href={buildProductWhatsAppQueryUrl(
+                product.name,
+                activeVariant?.label,
+                site
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#1f7a4d]/30 bg-[#eef8f2] hover:bg-[#1f7a4d] text-[#1f7a4d] hover:text-white px-4 py-2 text-xs sm:text-sm font-semibold min-h-[42px] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Ask on WhatsApp</span>
+            </a>
+          </div>
 
           {product.ingredients && (
             <div className="mt-6 pt-5 border-t border-[var(--color-border)]">

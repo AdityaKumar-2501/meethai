@@ -16,6 +16,7 @@ export const siteConfigSchema = z.object({
     logoIcon: z.enum(["flower", "sparkle", "diamond"]).default("flower"),
     email: z.string(),
     phone: z.string(),
+    whatsappNumber: z.string().optional(),
     location: z.string(),
     copyright: z.string(),
     socialHandle: z.string(),

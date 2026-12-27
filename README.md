@@ -22,15 +22,18 @@ Meethai/                         ← Vercel Project 1 (Root Directory: ./)
 ├── public/images/               ← Hero, product, hamper & promise images
 ├── src/                         ← Public Storefront (port 3000)
 │   ├── app/
-│   │   ├── page.tsx, shop/, products/, bag/, checkout/, login/, signup/, account/, about/
+│   │   ├── page.tsx, shop/, products/, bag/, checkout/, login/, signup/, account/, orders/[id]/, about/
 │   │   └── api/
 │   │       ├── auth/            ← Customer login/signup/logout/me (scrypt + HttpOnly cookie)
-│   │       ├── account/orders/  ← Authenticated customer's own order history
+│   │       ├── account/         ← Personal details editor (no address section) & order history
 │   │       ├── coupons/validate/
-│   │       ├── orders/          ← Auth-gated checkout + atomic stock decrement
+│   │       ├── orders/          ← Auth-gated checkout, confirmation receipt & atomic stock
 │   │       ├── store/           ← Public catalog read
 │   │       └── internal/admin/  ← Secret-protected server-to-server endpoints (x-admin-secret)
-│   └── lib/repositories/        ← Swappable StoreRepository & CheckoutAdapter interfaces
+│   └── lib/
+│       ├── whatsapp.ts          ← wa.me query & order-receipt link builders
+│       ├── notifications.ts     ← Swappable NotificationAdapter (order confirmations)
+│       └── repositories/        ← Swappable StoreRepository & CheckoutAdapter interfaces
 └── admin-app/                   ← Vercel Project 2 (Root Directory: admin-app)
     ├── package.json             ← 100% standalone (no file:.. dependency)
     └── src/
@@ -86,6 +89,11 @@ Create **two Vercel projects** connected to the same Git repository:
   - `SESSION_SECRET` — long random string (different from `ADMIN_API_SECRET`)
 
 > **Important note for Vercel serverless hosting:** Vercel's runtime filesystem is read-only, so once you go live with real orders/edits, implement a Postgres/Supabase/Upstash adapter conforming to `StoreRepository` in `src/lib/repositories/types.ts` and switch the factory in `src/lib/repositories/index.ts`. No page or UI component needs to change.
+
+## Key Storefront Features
+- **Shareable Order Confirmations (`/orders/[id]`):** Every placed order returns a structured `confirmation` payload with Copy summary, Print/Save PDF receipt, and WhatsApp share links (owner-only access enforced server-side).
+- **WhatsApp Queries & Order Help:** Configure `brand.whatsappNumber` in `content/site.json` or Admin Studio (`Content → Brand identity`). Powers the floating help button, Footer icon, PDP `"Ask on WhatsApp"` button, and per-order `"Share receipt"` / `"Order query"` links.
+- **Customer Personal Details (`/account`):** Signed-in shoppers can edit their name, email, and mobile number inline (`PATCH /api/account/profile`) — no saved address section in the customer account UI.
 
 ## Rebrand Into a New E-Commerce Store
 Update the JSON files inside `content/` (or edit live from `admin-app/`): `site.json`, `theme.json`, `categories.json`, `products.json`, and `coupons.json`.

@@ -7,6 +7,7 @@ import { StoreProvider } from "@/components/providers/StoreProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { StoreOverlays } from "@/components/store/StoreOverlays";
 import { AmbientChrome } from "@/components/motion/AmbientChrome";
 
@@ -95,6 +96,7 @@ export default async function RootLayout({
             <main className="flex-1 pb-20 md:pb-0">{children}</main>
             <Footer />
             <MobileBottomNav />
+            <WhatsAppFloat />
             <StoreOverlays />
           </StoreProvider>
         </MotionConfig>

@@ -87,18 +87,22 @@ Meethai/                                  # Vercel Project 1: Public Storefront 
 │   │   ├── checkout/page.tsx             # Auth-gated checkout + confirmation modal
 │   │   ├── login/page.tsx                # Customer sign in (?next= supported)
 │   │   ├── signup/page.tsx               # Customer registration (?next= supported)
-│   │   ├── account/page.tsx              # Customer profile & order history
+│   │   ├── account/page.tsx              # Customer personal details (no address book) & orders
+│   │   ├── orders/[id]/page.tsx          # Printable, shareable order confirmation receipt (owner-only)
 │   │   ├── about/page.tsx                # Brand story & shipping info
 │   │   └── api/
 │   │       ├── store/route.ts            # GET public catalog & config
 │   │       ├── coupons/validate/route.ts # POST coupon validation
-│   │       ├── orders/route.ts           # POST auth-gated order creation + stock decrement
+│   │       ├── orders/route.ts           # POST auth-gated order creation + confirmation payload
+│   │       ├── orders/[id]/route.ts      # GET owner-scoped order receipt + WhatsApp share links
 │   │       ├── auth/
 │   │       │   ├── signup/route.ts       # POST create customer account
 │   │       │   ├── login/route.ts        # POST verify customer credentials
 │   │       │   ├── logout/route.ts       # POST clear customer cookie
 │   │       │   └── me/route.ts           # GET current public customer profile
-│   │       ├── account/orders/route.ts   # GET authenticated customer's own orders
+│   │       ├── account/
+│   │       │   ├── orders/route.ts       # GET authenticated customer's own orders
+│   │       │   └── profile/route.ts      # PATCH update { name, email, phone } + refresh session cookie
 │   │       └── internal/admin/           # x-admin-secret protected endpoints
 │   │           ├── bootstrap/route.ts    # GET full admin state (incl. inactive products)
 │   │           ├── site/route.ts         # PUT site.json
@@ -115,8 +119,9 @@ Meethai/                                  # Vercel Project 1: Public Storefront 
 │   │   ├── providers/StoreProvider.tsx   # Cart, wishlist, coupon, overlays & customer auth state
 │   │   ├── layout/
 │   │   │   ├── Header.tsx                # Sticky nav, active ?category underline, account icon
-│   │   │   ├── Footer.tsx                # Floating blush card footer (Petal & Parcel style)
-│   │   │   └── MobileBottomNav.tsx       # Native-feel mobile tab bar (< md)
+│   │   │   ├── Footer.tsx                # Floating blush card footer + WhatsApp query button
+│   │   │   ├── MobileBottomNav.tsx       # Native-feel mobile tab bar (< md)
+│   │   │   └── WhatsAppFloat.tsx         # Floating WhatsApp concierge help button
 │   │   ├── motion/
 │   │   │   ├── AmbientChrome.tsx         # Mounts ScrollProgress + JaaliAmbientCanvas
 │   │   │   ├── JaaliAmbientCanvas.tsx    # Seeded octagonal brass-jaali + rising varq motes
@@ -132,12 +137,13 @@ Meethai/                                  # Vercel Project 1: Public Storefront 
 │   │   │   ├── HomeClient.tsx            # Composes all homepage bands & interactions
 │   │   │   ├── ShopClient.tsx            # Filter pills, modal, sort, animated product grid
 │   │   │   ├── ProductCard.tsx           # Responsive 2-col mobile / 3-4 col desktop card
-│   │   │   ├── ProductDetailClient.tsx   # Gallery, zoom, variants, sticky mobile ATC bar
+│   │   │   ├── ProductDetailClient.tsx   # Gallery, zoom, variants, WhatsApp query & sticky mobile bar
+│   │   │   ├── OrderReceiptClient.tsx    # Printable/shareable confirmation receipt + WhatsApp actions
 │   │   │   ├── UnwrapShowcase.tsx        # Scroll-scrubbed (desktop) & tap-to-open (mobile) box
 │   │   │   ├── ReviewsSection.tsx        # Count-up stats, filter tabs, Polaroid spotlight deck
 │   │   │   └── StoreOverlays.tsx         # Quick view, zoom, toast, search, wishlist, mobile menu
 │   │   ├── auth/AuthCardClient.tsx       # Shared Login & Sign Up card with safe ?next redirect
-│   │   ├── account/AccountClient.tsx     # Customer profile & live order status cards
+│   │   ├── account/AccountClient.tsx     # Personal details editor (no address section) & orders
 │   │   └── ui/
 │   │       ├── BrandIcon.tsx             # Geometric SVG emblems (flower, sparkle, diamond)
 │   │       └── Motion.tsx                # Shared FadeUp, StaggerGrid, StaggerItem helpers
@@ -147,6 +153,8 @@ Meethai/                                  # Vercel Project 1: Public Storefront 
 │       ├── motion.ts                     # Editorial easing & spring constants
 │       ├── auth.ts                       # Storefront x-admin-secret verifier
 │       ├── customer-auth.ts              # scrypt hashing & HMAC customer session cookies
+│       ├── whatsapp.ts                   # wa.me link & formatted receipt/query message builders
+│       ├── notifications.ts              # Swappable NotificationAdapter (order confirmations)
 │       ├── revalidate.ts                 # Next.js cache path revalidation helper
 │       ├── utils.ts                      # cn, formatMoney, toneBgClass, slugify, safeImageSrc
 │       └── repositories/
@@ -215,14 +223,15 @@ All runtime validation and TypeScript types derive from a single source of truth
 
 | Schema | Key Fields | Constraints |
 |---|---|---|
-| `siteConfigSchema` | `brand`, `announcement`, `navigation`, `shipping`, `hero`, `benefitsStrip`, `homeSections`, `shopPage`, `aboutPage`, `checkout`, `footer` | `currency` (`code`, `symbol`, `locale`), optional `image` on `promises.items` |
+| `siteConfigSchema` | `brand` (incl. optional `whatsappNumber`), `announcement`, `navigation`, `shipping`, `hero`, `benefitsStrip`, `homeSections`, `shopPage`, `aboutPage`, `checkout`, `footer` | `currency` (`code`, `symbol`, `locale`), optional `image` on `promises.items` |
 | `themeConfigSchema` | `colors` (14 tokens), `typography`, `radii` | Strict 6-digit hex regex (`/^#[0-9a-fA-F]{6}$/`) |
 | `categorySchema` | `id`, `slug`, `name`, `description`, `image`, `tone`, `showInShopTabs`, `order` | `slug` lowercase alphanumeric + hyphens; `tone` ∈ `peach\|blush\|sage\|butter\|primary` |
 | `productSchema` | `id`, `slug`, `name`, `shortDescription`, `description`, `category`, `tags`, `badge`, `eyebrow`, `rating`, `reviewLabel`, `images[]`, `variants[]`, `ingredients`, `shippingNote`, `bestseller`, `active` | At least 1 image and 1 variant; `rating` 0–5 |
 | `variantSchema` | `id`, `label`, `price`, `stock` | `price >= 0`, `stock` integer `>= 0` |
 | `couponSchema` | `code`, `type`, `value`, `minSubtotal`, `description`, `active` | `code` auto-trimmed & uppercased; `type` ∈ `fixed\|percent`; `value > 0` |
 | `orderSchema` | `id`, `createdAt`, `status`, `userId?`, `userEmail?`, `customer`, `paymentMethod`, `paymentDetail?`, `items[]`, `subtotal`, `deliveryFee`, `discount`, `couponCode?`, `total` | `status` ∈ `pending\|confirmed\|packed\|shipped\|delivered\|cancelled` |
-| `userSchema` / `publicUserSchema` | `id`, `name`, `email`, `phone`, `passwordHash` (omitted in `publicUserSchema`), `createdAt` | Email lowercased; password ≥ 8 chars on signup |
+| `userSchema` / `publicUserSchema` | `id`, `name`, `email`, `phone`, `passwordHash` (omitted in `publicUserSchema`), `createdAt` | Email lowercased; password ≥ 8 chars on signup. Strictly no saved address fields in user profile. |
+| `updateProfileRequestSchema` | `name`, `email`, `phone` | Zod object strips any extra keys (such as `address`) so `/account` updates personal details only. |
 
 ### 5.2 Repository & Checkout Adapter Interfaces
 
@@ -256,14 +265,21 @@ export interface StoreRepository {
   // Orders
   listOrders(): Promise<Order[]>;
   listOrdersByUser(userId: string): Promise<Order[]>;
+  getOrderById(id: string): Promise<Order | null>;
   createOrder(order: Order): Promise<Order>;
   updateOrderStatus(id: string, status: OrderStatus): Promise<Order>;
   deleteOrder(id: string): Promise<void>;
 
-  // Customer Users
+  // Customer Users (personal details only; no saved address)
   findUserByEmail(email: string): Promise<User | null>;
   findUserById(id: string): Promise<User | null>;
   createUser(user: User): Promise<User>;
+  updateUser(input: { id: string; name: string; email: string; phone: string }): Promise<User>;
+}
+
+// Defined in src/lib/notifications.ts
+export interface NotificationAdapter {
+  sendOrderConfirmation(order: Order, site: SiteConfig): Promise<OrderConfirmationPayload>;
 }
 
 export interface CheckoutAdapter {
@@ -329,7 +345,9 @@ In `src/lib/pricing.ts` (pure functions — shared safely between client preview
 | `/api/auth/logout` | `POST` | None | — | `200 { ok: true }` (clears cookie) |
 | `/api/auth/me` | `GET` | Optional | — | `200 { user: PublicUser \| null }` |
 | `/api/account/orders` | `GET` | Customer cookie | — | `200 { orders }`, `401` |
-| `/api/orders` | `POST` | Customer cookie | `{ customer, paymentMethod, paymentDetail?, couponCode?, items[] }` | `201 { order, mode }`, `400`, `401`, `409` (stock) |
+| `/api/account/profile` | `PATCH` | Customer cookie | `{ name, email, phone }` (no address) | `200 { user }` + refreshed cookie, `400`, `401`, `404`, `409` (duplicate email) |
+| `/api/orders` | `POST` | Customer cookie | `{ customer, paymentMethod, paymentDetail?, couponCode?, items[] }` | `201 { order, mode, confirmation }`, `400`, `401`, `409` (stock) |
+| `/api/orders/[id]` | `GET` | Customer cookie | — | `200 { order, confirmation }`, `401`, `404` (missing or not owner) |
 
 ### 6.2 Main Storefront Internal Admin APIs (Header: `x-admin-secret`)
 
@@ -478,6 +496,7 @@ Default local credentials:
 
 Keep `docs/ARCHITECTURE.md`, `docs/diagrams/*.svg`, and `README.md` updated alongside every structural, API, visual, or font change.
 
+- **2026-12-27:** Implemented shareable/printable order confirmation receipts (`/orders/[id]` + `OrderReceiptClient` + `NotificationAdapter` in `src/lib/notifications.ts` returning `confirmation.{receiptPath, whatsappUrl, whatsappQueryUrl, summaryText}` on `POST /api/orders` and `GET /api/orders/[id]`), site-wide WhatsApp query & order help (`src/lib/whatsapp.ts`, floating `WhatsAppFloat`, Footer icon, PDP `"Ask on WhatsApp"`, checkout & account order actions, editable `brand.whatsappNumber` in `admin-app`), and inline customer personal details editing (`PATCH /api/account/profile` + `updateUser`/`getOrderById` in both JSON and Upstash stores) strictly scoped to `{ name, email, phone }` with **no** Address section in `/account`.
 - **2026-12-26:** Extended `src/lib/repositories/index.ts` to auto-detect both `KV_REST_API_URL` / `KV_REST_API_TOKEN` (Vercel's Upstash integration defaults) and `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`.
 - **2026-12-26:** Added zero-dependency `UpstashRedisStoreRepository` (`src/lib/repositories/upstash-store.ts`) that auto-seeds from `content/*.json` and auto-activates when Upstash Redis env vars are set on Vercel, plus serverless image upload data-URL fallback and `data:image/` allowance in `safeImageSrc`.
 - **2026-12-26:** Replaced `Playfair Display` with the playful Indian D2C font hierarchy (**Titan One** / **Chicle** / **Fredoka** / **Plus Jakarta Sans**) across both the main storefront and `admin-app/`, and updated `content/theme.json`.

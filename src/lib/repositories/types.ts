@@ -46,10 +46,17 @@ export interface StoreRepository {
   findUserByEmail(email: string): Promise<User | null>;
   findUserById(id: string): Promise<User | null>;
   createUser(user: User): Promise<User>;
+  updateUser(params: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+  }): Promise<User>;
 
   // Orders
   listOrders(): Promise<Order[]>;
   listOrdersByUser(userId: string): Promise<Order[]>;
+  getOrderById(id: string): Promise<Order | null>;
   createOrder(order: Order): Promise<Order>;
   updateOrderStatus(id: string, status: OrderStatus): Promise<Order>;
   deleteOrder(id: string): Promise<void>;

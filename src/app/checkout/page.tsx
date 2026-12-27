@@ -7,9 +7,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowLeft,
+  Check,
   CheckCircle2,
+  Copy,
+  FileText,
   Loader2,
   Lock,
+  MessageCircle,
   ShoppingBag,
   UserCheck,
   X,
@@ -17,6 +21,7 @@ import {
 import { useStore } from "@/components/providers/StoreProvider";
 import { formatMoney } from "@/lib/utils";
 import type { Order } from "@/lib/schemas";
+import type { OrderConfirmationPayload } from "@/lib/notifications";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -46,6 +51,8 @@ export default function CheckoutPage() {
   const [switchingAccount, setSwitchingAccount] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [confirmation, setConfirmation] = useState<OrderConfirmationPayload | null>(null);
+  const [copiedReceipt, setCopiedReceipt] = useState(false);
 
   const prefilledUserIdRef = useRef<string | null>(null);
 
@@ -103,12 +110,17 @@ export default function CheckoutPage() {
         router.push("/login?next=/checkout");
         return;
       }
-      const data = (await res.json()) as { order?: Order; error?: string };
+      const data = (await res.json()) as {
+        order?: Order;
+        confirmation?: OrderConfirmationPayload;
+        error?: string;
+      };
       if (!res.ok || !data.order) {
         setError(data.error ?? "Could not place your order. Check your details and try again.");
         return;
       }
       setCompletedOrder(data.order);
+      setConfirmation(data.confirmation ?? null);
       clearCart();
     } catch {
       setError("Could not reach the server. Check your connection and try again.");
@@ -516,21 +528,67 @@ export default function CheckoutPage() {
                 </Link>
               </div>
               <p className="mt-3 text-sm font-bold text-[var(--color-primary)]">
-                Your demo order ({completedOrder.id}) is confirmed.
+                Your order ({completedOrder.id}) is confirmed.
               </p>
               <p className="mt-1.5 text-sm text-[var(--color-primary)]/80">
-                No payment was taken. Your order total of{" "}
+                Total{" "}
                 <span className="font-bold">
                   {formatMoney(completedOrder.total, site.brand.currency)}
                 </span>{" "}
-                is saved in your order history.
+                for {completedOrder.items.reduce((sum, i) => sum + i.quantity, 0)}{" "}
+                {completedOrder.items.reduce((sum, i) => sum + i.quantity, 0) === 1
+                  ? "item"
+                  : "items"}
+                . Share your confirmation on WhatsApp or open the printable receipt anytime.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/account" className="btn-primary min-h-[44px]">
-                  View my orders
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {confirmation?.whatsappUrl && (
+                  <a
+                    href={confirmation.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1f7a4d] hover:bg-[#18633e] text-white font-semibold text-sm px-5 py-2.5 min-h-[44px] transition-colors w-full sm:w-auto"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Send on WhatsApp</span>
+                  </a>
+                )}
+                {confirmation?.summaryText && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(confirmation.summaryText);
+                        setCopiedReceipt(true);
+                        window.setTimeout(() => setCopiedReceipt(false), 2500);
+                      } catch {
+                        // ignore clipboard errors
+                      }
+                    }}
+                    className="btn-outline !bg-white/85 min-h-[44px]"
+                  >
+                    {copiedReceipt ? (
+                      <Check className="w-4 h-4" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                    <span>{copiedReceipt ? "Copied" : "Copy receipt"}</span>
+                  </button>
+                )}
+              </div>
+              <div className="mt-3 pt-4 border-t border-[var(--color-primary)]/12 flex flex-wrap gap-2.5">
+                <Link
+                  href={`/orders/${completedOrder.id}`}
+                  className="btn-primary min-h-[44px]"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>View full receipt</span>
                 </Link>
-                <Link href="/shop" className="btn-outline !bg-white/80 min-h-[44px]">
-                  Back to shop
+                <Link
+                  href="/account#orders"
+                  className="btn-outline !bg-white/80 min-h-[44px]"
+                >
+                  View my orders
                 </Link>
               </div>
             </motion.div>

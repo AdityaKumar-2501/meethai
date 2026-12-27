@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentCustomer } from "@/lib/customer-auth";
+import { getNotificationAdapter } from "@/lib/notifications";
 import { checkoutRequestSchema, type Order } from "@/lib/schemas";
 import { getCheckoutAdapter, getStoreRepository } from "@/lib/repositories";
 import { calculateTotals, resolveOrderItems } from "@/lib/pricing";
@@ -120,7 +121,14 @@ export async function POST(req: Request) {
     };
 
     const saved = await repo.createOrder(order);
-    return NextResponse.json({ order: saved, mode: checkout.mode }, { status: 201 });
+    const confirmation = await getNotificationAdapter().sendOrderConfirmation(
+      saved,
+      site
+    );
+    return NextResponse.json(
+      { order: saved, mode: checkout.mode, confirmation },
+      { status: 201 }
+    );
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Could not place order." },

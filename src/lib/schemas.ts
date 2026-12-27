@@ -16,6 +16,7 @@ export const siteConfigSchema = z.object({
     logoIcon: z.enum(["flower", "sparkle", "diamond"]).default("flower"),
     email: z.string(),
     phone: z.string(),
+    whatsappNumber: z.string().optional(),
     location: z.string(),
     copyright: z.string(),
     socialHandle: z.string(),
@@ -298,6 +299,18 @@ export const loginRequestSchema = z.object({
 });
 
 export type LoginRequest = z.infer<typeof loginRequestSchema>;
+
+export const updateProfileRequestSchema = z.object({
+  name: z.string().trim().min(2, "Enter your full name"),
+  email: z
+    .string()
+    .trim()
+    .email("Enter a valid email address")
+    .transform((v) => v.toLowerCase()),
+  phone: z.string().trim().min(7, "Enter a valid mobile number"),
+});
+
+export type UpdateProfileRequest = z.infer<typeof updateProfileRequestSchema>;
 
 export const orderSchema = z.object({
   id: z.string().min(1),

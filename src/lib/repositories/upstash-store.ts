@@ -267,6 +267,35 @@ export class UpstashRedisStoreRepository implements StoreRepository {
     return validated;
   }
 
+  async updateUser(params: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+  }): Promise<User> {
+    const normalizedEmail = params.email.trim().toLowerCase();
+    const all = await this.listUsers();
+    const idx = all.findIndex((u) => u.id === params.id);
+    if (idx < 0) {
+      throw new Error("Account not found.");
+    }
+    const conflict = all.some(
+      (u) => u.id !== params.id && u.email.toLowerCase() === normalizedEmail
+    );
+    if (conflict) {
+      throw new Error("An account with this email already exists.");
+    }
+    const updated = userSchema.parse({
+      ...all[idx],
+      name: params.name.trim(),
+      email: normalizedEmail,
+      phone: params.phone.trim(),
+    });
+    all[idx] = updated;
+    await this.setJson("users", all);
+    return updated;
+  }
+
   // Orders
   async listOrders(): Promise<Order[]> {
     const raw = await this.getOrSeed<unknown[]>("orders", "orders.json", []);
@@ -278,6 +307,11 @@ export class UpstashRedisStoreRepository implements StoreRepository {
   async listOrdersByUser(userId: string): Promise<Order[]> {
     const all = await this.listOrders();
     return all.filter((o) => o.userId === userId);
+  }
+
+  async getOrderById(id: string): Promise<Order | null> {
+    const all = await this.listOrders();
+    return all.find((o) => o.id === id) ?? null;
   }
 
   async createOrder(order: Order): Promise<Order> {
